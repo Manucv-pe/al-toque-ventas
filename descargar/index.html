@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Descargar Al Toque</title>
+  <meta name="description" content="Inventario, ventas y cobros para tu negocio.">
+  <meta property="og:title" content="Descargar Al Toque">
+  <meta property="og:description" content="Inventario, ventas y cobros para tu negocio.">
+  <meta name="theme-color" content="#0E7A58">
+  <link rel="icon" href="../favicon.png">
+  <style>
+    :root { --verde: #0E7A58; --texto: #17211D; --gris: #5E6A65; --linea: #E1E5E2; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 48px 20px;
+      display: grid; place-items: center;
+      background: #FAFAF8; color: var(--texto);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main { width: 100%; max-width: 400px; }
+    img { width: 72px; height: 72px; border-radius: 20px; display: block; }
+    h1 { margin: 20px 0 4px; font-size: 28px; line-height: 1.2; }
+    p { margin: 0; color: var(--gris); }
+    .boton {
+      display: block; padding: 15px 20px; margin-top: 12px;
+      border: 1px solid var(--linea); border-radius: 14px; background: #fff;
+      color: var(--verde); font-weight: 600; text-align: center; text-decoration: none;
+    }
+    .boton.principal { margin-top: 28px; background: var(--verde); border-color: var(--verde); color: #fff; }
+    .boton:focus-visible { outline: 3px solid #8CC9B3; outline-offset: 2px; }
+    h2 { margin: 36px 0 8px; font-size: 16px; }
+    ol { margin: 0; padding-left: 22px; color: var(--gris); }
+    li + li { margin-top: 6px; }
+    b { color: var(--texto); font-weight: 600; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="../icons/Icon-192.png" alt="">
+    <h1>Al Toque</h1>
+    <p>Productos, ventas y cobros de tu negocio, en el celular, la tablet y la PC.</p>
+
+    <a class="boton principal" id="apk"
+      href="https://github.com/Manucv-pe/al-toque-ventas/releases/latest/download/AlToque.apk">Descargar para Android</a>
+    <a class="boton" id="web" href="../">Abrir en el navegador</a>
+
+    <section id="pasos-android">
+      <h2>Cómo instalarla en Android</h2>
+      <ol>
+        <li>Toca <b>Descargar para Android</b> y abre el archivo cuando termine.</li>
+        <li>Si el celular pregunta, permite <b>instalar apps de esta fuente</b>.</li>
+        <li>Toca <b>Instalar</b>.</li>
+      </ol>
+    </section>
+    <section id="pasos-iphone">
+      <h2>En iPhone o iPad</h2>
+      <ol>
+        <li>Toca <b>Abrir en el navegador</b>, desde Safari.</li>
+        <li>Toca <b>Compartir</b> y luego <b>Agregar a inicio</b>.</li>
+      </ol>
+    </section>
+  </main>
+  <script>
+    // Primero lo que sirve en este equipo; sin esto igual se ven las dos opciones.
+    const u = navigator.userAgent;
+    const apple = /iPhone|iPad|iPod/.test(u) ||
+      (/Mac/.test(u) && navigator.maxTouchPoints > 1);
+    const ver = (id, si) => { document.getElementById(id).hidden = !si; };
+    if (/Android/.test(u)) {
+      ver('pasos-iphone', false);
+    } else {
+      const apk = document.getElementById('apk'), web = document.getElementById('web');
+      web.classList.add('principal');
+      apk.classList.remove('principal');
+      apk.before(web);
+      if (apple) { ver('apk', false); ver('pasos-android', false); }
+    }
+  </script>
+</body>
+</html>
