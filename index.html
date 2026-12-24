@@ -36,6 +36,8 @@
   <style>
     /* Lo que se ve mientras la app baja; se quita al dibujar la primera pantalla. */
     body { margin: 0; background: #FAFAF8; }
+    .oscuro, .oscuro body { background: #101413; color-scheme: dark; }
+    .oscuro #carga { color: #EDF1EF; }
     #carga {
       position: fixed; inset: 0; display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 14px;
@@ -53,6 +55,15 @@
   </style>
 </head>
 <body>
+  <script>
+    // Quien eligió modo oscuro no ve un golpe de blanco al abrir (`Sesion.apariencia`).
+    try {
+      const modo = JSON.parse(localStorage.getItem('flutter.apariencia'));
+      if (modo === 'oscuro' || (modo === 'sistema' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.className = 'oscuro';
+      }
+    } catch (e) { /* Sin memoria del equipo, clara. */ }
+  </script>
   <div id="carga" role="status" aria-label="Cargando Al Toque">
     <img src="icons/Icon-192.png" alt="">
     Al Toque
