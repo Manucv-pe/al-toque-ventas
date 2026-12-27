@@ -14,7 +14,7 @@
     This is a placeholder for base href that will be replaced by the value of
     the `--base-href` argument provided to `flutter build`.
   -->
-  <base href="/">
+  <base href="/entrar/">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
@@ -56,6 +56,8 @@
 </head>
 <body>
   <script>
+    // Sin la barra del final, la app instalada creería que salió de su lugar.
+    if (/\/entrar$/.test(location.pathname)) history.replaceState(null, '', location.pathname + '/' + location.search + location.hash);
     // Quien eligió modo oscuro no ve un golpe de blanco al abrir (`Sesion.apariencia`).
     try {
       const modo = JSON.parse(localStorage.getItem('flutter.apariencia'));

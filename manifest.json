@@ -1,7 +1,9 @@
 {
     "name": "Al Toque",
     "short_name": "Al Toque",
-    "start_url": ".",
+    "id": "/",
+    "start_url": "/entrar/",
+    "scope": "/entrar/",
     "display": "standalone",
     "background_color": "#FAFAF8",
     "theme_color": "#0E7A58",
